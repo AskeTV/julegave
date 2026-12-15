@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Din julegave</title>
+<meta name="claude:search" content="En digital julegave: hele skærmen er rødt gavepapir med kapibara-mønster, guldbånd og en stor sløjfe. Når man scroller, vipper gaven ned som en 3D-kasse, båndene glider af, og låget løftes. Ud af gaven snurrer en kat, og bagefter kommer et opholdsgavekort for to til en tur i udlandet og en dagsplan med aktiviteter, man kan sætte flueben ved. Minimalistisk i rødt, guld og mørkegrønt, med tydelige omrids på sløjfe og bånd.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d3a2b;--deep:#082619;--red:#c8102e;--red2:#9e0c24;--gold:#f2c14e;--ink:#fdf8ee;--muted:#cfe3d8;--paper:#fffaf0;--pink:#ffd6dc;--shred:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70' viewBox='0 0 70 70' fill='none' stroke-linecap='round' stroke-width='3.2'%3E%3Cpath d='M4 12q6-8 12 0t12 0t12 0' stroke='%23fff4e2'/%3E%3Cpath d='M30 30q5 7 10 0t10 0t10 0' stroke='%23f2c14e'/%3E%3Cpath d='M6 44q6 6 12 0t12 0' stroke='%23e9dccb'/%3E%3Cpath d='M40 58q6-7 12 0t12 0' stroke='%23ffffff'/%3E%3Cpath d='M44 8q5 6 10 0t10 0' stroke='%23e3566c'/%3E%3Cpath d='M8 62q5-6 10 0t10 0' stroke='%23f2c14e'/%3E%3Cpath d='M22 22q4 6 8 0' stroke='%23e3566c'/%3E%3C/svg%3E");--fib:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='4' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -2.2 1.7'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23f)'/%3E%3C/svg%3E");--fib2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .5 0 0 0 0 .6 0 0 0 -2.6 1.25'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");--capy:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cellipse cx='44' cy='71.5' rx='27' ry='3.6' fill='%23000' opacity='.2'/%3E%3Cg stroke='%235a3a1c' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M24 62v8h6v-6M50 63v7h6v-8' fill='%239a6536'/%3E%3Cpath d='M14 54C14 41 27 35 41 36C48 29 61 28 68 34C75 38 76 46 71 50C67 53 61 52 59 55C58 62 51 66 39 66C25 66 14 63 14 54Z' fill='%23b8824c'/%3E%3Ccircle cx='59' cy='31' r='3.2' fill='%239a6536'/%3E%3C/g%3E%3Cpath d='M19 57C27 63 45 64 57 57' stroke='%238c5a2e' stroke-width='3.5' fill='none' stroke-linecap='round' opacity='.55'/%3E%3Cpath d='M22 46C27 40 36 38.5 44 39.5M52 33.5C57 31 63 32 66 35' stroke='%23e0b07a' stroke-width='3' fill='none' stroke-linecap='round' opacity='.8'/%3E%3Ccircle cx='64' cy='39' r='1.7' fill='%235a3a1c'/%3E%3Ccircle cx='64.6' cy='38.4' r='.5' fill='%23fff'/%3E%3Cpath d='M71 43.5h2.5' stroke='%235a3a1c' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+
+/* scroll-scenen */
+#track{height:800vh;position:relative}
+#stage{--rw:clamp(56px,17vw,120px);--T:1.4vw;--ov:calc(var(--T) + 1.5px);--bw:min(92vw,560px);--cy:42%;position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
+.hint{position:absolute;bottom:5vh;left:0;right:0;z-index:5;text-align:center;color:#fff;font-weight:800}
+.hint span{display:block;font-size:26px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+
+.rib,.bow,.card{will-change:transform,opacity}
+/* 3D-kassen: låget er hele skærmen fra start */
+#cage{position:absolute;inset:calc(var(--ov)*-1);transform-style:preserve-3d}
+#ctop{position:absolute;inset:0;transform:translateZ(7px);transform-style:preserve-3d}
+.grp{position:absolute;inset:0;transform-style:preserve-3d}
+.grp .rib{transform-style:preserve-3d}.grp .rib.vt,.grp .rib.vb{transform:translateZ(5px)}.grp .rib.lf,.grp .rib.rt{transform:translateZ(6px)}
+.grp .rib::before,.grp .rib::after{content:"";position:absolute;background:#a8791a}
+.grp .rib.vt::before,.grp .rib.vb::before{top:0;bottom:0;left:0;width:5px;transform-origin:left;transform:rotateY(90deg)}
+.grp .rib.vt::after,.grp .rib.vb::after{top:0;bottom:0;right:0;width:5px;transform-origin:right;transform:rotateY(-90deg)}
+.grp .rib.lf::before,.grp .rib.rt::before{left:0;right:0;top:0;height:6px;transform-origin:top;transform:rotateX(-90deg)}
+.grp .rib.lf::after,.grp .rib.rt::after{left:0;right:0;bottom:0;height:6px;transform-origin:bottom;transform:rotateX(90deg)}
+.tail{position:absolute;top:calc(var(--cy) + var(--bw)*12/400);width:calc(var(--bw)*30/400);height:calc(var(--bw)*156/400);margin-left:calc(var(--bw)*-15/400);transform-origin:50% 0}
+#tailL{left:calc(50% - var(--bw)*6/400)}#tailR{left:calc(50% + var(--bw)*6/400)}
+.tail svg{width:100%;height:100%;display:block;overflow:visible}
+.tail path{fill:#e3b23c;stroke:#8a6410;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.cs{position:absolute}
+.cs i{position:absolute;background:var(--gold)}
+.cl i,.cr i{top:0;bottom:0;width:100%;box-shadow:inset 0 3px 0 #8a6410,inset 0 -3px 0 #8a6410}.cl i{left:0}.cr i{right:0}
+.cf i,.cb i{left:0;right:0;height:100%;box-shadow:inset 3px 0 0 #8a6410,inset -3px 0 0 #8a6410}.cf i{bottom:0}.cb i{top:0}
+.flap{position:absolute;display:block;border-radius:3px;background:var(--gold);box-shadow:inset 0 0 0 3px #8a6410}
+.fh{top:var(--cy);height:var(--rw);margin-top:calc(var(--rw)/-2);width:calc(var(--rw)*1.4)}
+.fv{left:50%;width:var(--rw);margin-left:calc(var(--rw)/-2);height:calc(var(--rw)*1.4)}
+#kL{transform-origin:100% 50%;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,22% 50%)}#kR{transform-origin:0 50%;clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%)}
+#kF{transform-origin:50% 0;clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}#kB{transform-origin:50% 100%;clip-path:polygon(0 0,50% 22%,100% 0,100% 100%,0 100%)}
+.cl,.cr{top:var(--cy);height:var(--rw);margin-top:calc(var(--rw)/-2);width:calc(var(--D) + 2px)}
+.cl{right:100%;transform-origin:right}.cr{left:100%;transform-origin:left}
+.cf,.cb{left:50%;width:var(--rw);margin-left:calc(var(--rw)/-2);height:calc(var(--D) + 2px)}
+.cf{top:100%;transform-origin:top}.cb{bottom:100%;transform-origin:bottom}
+#scene{position:absolute;inset:0;z-index:2;perspective:1500px;perspective-origin:50% 35%}
+#box{position:absolute;left:0;right:0;top:0;height:100%;transform-style:preserve-3d;transform-origin:50% 50%}
+#lid{position:absolute;inset:calc(var(--ov)*-1);transform-style:preserve-3d}
+.f{position:absolute;box-shadow:inset 0 0 0 2px #6e0818}
+.walls{position:absolute;inset:0;transform-style:preserve-3d}
+#lOut{inset:calc(var(--ov)*-1)}
+.wp{position:absolute;left:0;top:0;transform-origin:50% 0}
+.wp.pat{background-image:linear-gradient(rgba(255,255,255,.06),rgba(0,0,0,.28)),var(--capy),var(--capy);background-size:100% 100%,150px 150px,150px 150px;background-position:0 0,0 0,75px 75px}
+.wp.edge{box-shadow:inset 0 2px 0 rgba(0,0,0,.25)}
+.shadow{position:absolute;inset:-12%;border-radius:40%;background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.45) 60%,transparent);transform:translate3d(5%,7%,calc(var(--D)*-1 - 3px));opacity:0}
+.f.floor{background:#efe3d3 !important}
+.fill{position:absolute;inset:var(--T);border-radius:calc(var(--R) - var(--T));background:var(--shred) 0 0/70px 70px,var(--shred) 35px 35px/70px 70px,radial-gradient(ellipse at 50% 45%,#f7ecdc,#d9c6ae);transform:translateZ(calc(var(--D)*-.5));box-shadow:inset 0 0 18px rgba(90,50,20,.35)}
+#cat{position:absolute;left:50%;top:50%;width:var(--cw);height:calc(var(--cw)*1.2);margin-left:calc(var(--cw)/-2);margin-top:calc(var(--cw)*-1.2);transform-origin:50% 100%;visibility:hidden}
+#cat{background:url(cat.png) 0 0/600% 400% no-repeat;height:var(--cw);margin-top:calc(var(--cw)*-1)}
+.f.top{inset:0;background:var(--red);transform:translateZ(1px)}
+.f.floor{inset:0;background:#5e0716;border-radius:var(--R);transform:translateZ(calc(var(--D)*-1))}
+.f.fr,.f.bk{left:0;right:0;height:var(--h)}
+.f.fr{top:100%;transform-origin:top;transform:rotateX(-90deg)}
+.f.bk{bottom:100%;transform-origin:bottom;transform:rotateX(90deg)}
+.f.lt,.f.rg{top:0;bottom:0;width:var(--h)}
+.f.lt{right:100%;transform-origin:right;transform:rotateY(-90deg)}
+.f.rg{left:100%;transform-origin:left;transform:rotateY(90deg)}
+.wall{--h:var(--D)}.wall.fr{background:var(--red2)}.wall.lt,.wall.rg{background:#b00d28}.wall.bk{background:#8a0a20}
+#lid .f{--h:calc(var(--D)*.24)}#lid .fr{background:#a80d27}#lid .lt,#lid .rg{background:#b80f2b}#lid .bk{background:#930b22}
+.f.top,#lid .f,.f.wall{background-image:var(--capy),var(--capy);background-size:150px 150px;background-position:0 0,75px 75px}
+.inner{position:absolute;inset:var(--T);transform-style:preserve-3d}.in{--h:var(--D)}
+#box .f.in{background:#7a0a1d;background-image:none;box-shadow:none}#box .f.in.lt,#box .f.in.rg{background:#6a0818}
+.rim{position:absolute;inset:0;box-sizing:border-box;border-radius:var(--R);border:var(--T) solid #e2566a;transform:translateZ(-.5px)}
+#lid .rim{transform:translateZ(calc(var(--D)*-.24));border-radius:var(--Rl)}#lid .in{--h:calc(var(--D)*.24)}
+.rib.vt{top:0;height:var(--cy)}.rib.vb{bottom:0;height:calc(100% - var(--cy))}
+.rib.vt,.rib.vb{left:50%;width:var(--rw);margin-left:calc(var(--rw)/-2);z-index:2}
+.rib{position:absolute;z-index:3;background:var(--gold)}
+.rib.vt,.rib.vb{box-shadow:inset 3px 0 0 #8a6410,inset -3px 0 0 #8a6410}
+.rib.lf,.rib.rt{box-shadow:inset 0 3px 0 #8a6410,inset 0 -3px 0 #8a6410}
+.bow path,.bow rect{stroke:#8a6410;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.bow .fold{fill:none;stroke-width:2.5;opacity:.7}
+.rib.lf,.rib.rt{top:var(--cy);height:var(--rw);margin-top:calc(var(--rw)/-2);width:50%}
+.rib.lf{left:0}.rib.rt{right:0}
+.bow{position:absolute;z-index:5;left:50%;top:var(--cy);width:var(--bw);transform:translate(-50%,-42.3%);overflow:visible}
+.bow g{transform-box:fill-box}
+#loopL{transform-origin:100% 72%}#loopR{transform-origin:0 72%}#knot{transform-origin:50% 50%}
+.tag{position:absolute;z-index:2;left:calc(50% + 34px);top:calc(var(--cy) + var(--rw)/2 - 16px);background:var(--paper);color:var(--red2);font:600 clamp(15px,4vw,18px)/1 Nunito,system-ui,sans-serif;padding:12px 16px 12px 58px;border-radius:3px;border:2.5px solid #8a6410;transform-origin:0 0;transform:rotate(14deg)}
+.card{position:relative;z-index:6;opacity:0;width:min(84vw,420px);background:var(--paper);color:#20302a;border-radius:14px;padding:40px 26px;text-align:center}
+.card small{font-weight:800;color:var(--red);font-size:13px}
+.card h2{font-size:clamp(28px,7vw,42px);color:var(--red2);margin:.2em 0}
+.card p{margin:0;font-size:15px}
+.card{padding:26px 16px 8px}.card .hshow{margin:16px -8px 0;border-top:0;padding-top:0;text-align:left}.card .slides img{aspect-ratio:16/10}.card .hshow small{font-weight:400;color:#5b6660;font-size:12px}.card .slides figcaption{font-size:14px}
+
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:8}
+#black{position:absolute;inset:0;background:#000;opacity:0;z-index:4;pointer-events:none}
+#foam{position:absolute;inset:0;transform-style:preserve-3d;pointer-events:none}
+.st{position:absolute;display:block}
+.st.clump{background:radial-gradient(ellipse at 40% 35%,#fff 0 25%,#eef1f5 55%,#d3d9e2 85%,#c4ccd8)}
+#snow{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:0;overflow:hidden;contain:strict}
+#snow.off i,#snow.off b{animation-play-state:paused}
+/* sneen animeres af telefonen selv (ikke JavaScript), så den falder jævnt, også mens man scroller */
+#snow i{position:absolute;top:-30px;left:var(--x);width:var(--s);height:var(--s);animation:fall var(--d) linear var(--w) infinite;will-change:transform}
+#snow b{display:block;width:100%;height:100%;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-12 -12 24 24%27%3E%3Cg stroke=%27%23fff%27 stroke-width=%271.6%27 stroke-linecap=%27round%27 fill=%27none%27%3E%3Cg id=%27a%27%3E%3Cpath d=%27M0 0V-10M0-5.5l2.6-2.4M0-5.5l-2.6-2.4%27/%3E%3C/g%3E%3Cuse href=%27%23a%27 transform=%27rotate(60)%27/%3E%3Cuse href=%27%23a%27 transform=%27rotate(120)%27/%3E%3Cuse href=%27%23a%27 transform=%27rotate(180)%27/%3E%3Cuse href=%27%23a%27 transform=%27rotate(240)%27/%3E%3Cuse href=%27%23a%27 transform=%27rotate(300)%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;animation:sway var(--v) ease-in-out var(--w) infinite alternate;will-change:transform}
+@keyframes fall{to{transform:translate3d(0,calc(100vh + 60px),0) rotate(var(--r))}}@keyframes sway{from{transform:translateX(-10px)}to{transform:translateX(10px)}}
+#sun{position:absolute;z-index:3;inset:0;background:#2a2620 url(meme.webp) center 40%/cover no-repeat;opacity:0;transform-origin:50% 45%;pointer-events:none}
+.c{position:absolute;left:50%;top:50%;width:9px;height:14px;border-radius:2px;opacity:0}
+.c.go{animation:pop 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes pop{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r))}}
+
+/* indholdet efter gaven */
+section{padding:72px 16px;position:relative}
+/* baggrundsfarverne ligger bagest, så sneen falder mellem farven og kortene */
+section::before,footer::before{content:"";position:absolute;inset:0;z-index:-2}.hotels::before,footer::before{background:var(--deep)}.plan::before{background:var(--red)}
+.wrap{max-width:1000px;margin:0 auto}
+.reveal h2{font-size:clamp(36px,6vw,52px);text-align:center}
+.reveal p.lead{text-align:center;color:var(--muted);max-width:60ch;margin:14px auto 40px}
+
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 190px;background:var(--paper);color:#1d2b25;border-radius:18px;overflow:hidden}
+.pass .main{padding:28px}
+.pass .top{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:var(--red);font-size:14px;gap:12px;flex-wrap:wrap}
+.route{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0}
+.route b{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(40px,8vw,64px);line-height:1;color:var(--bg)}
+.route div span{display:block;font-size:14px;color:#55665e}
+.route .plane{flex:1;border-top:2px dashed #b9c6bf;position:relative;height:0}
+.route .plane svg{position:absolute;left:50%;top:-14px;margin-left:-14px;width:28px;fill:var(--red)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;border-top:1px solid #e5ddd0;padding-top:18px}
+.facts span{display:block;font-size:13px;color:#55665e}
+.facts strong{font-size:18px}
+.stub{background:var(--red);color:#fff;padding:28px 20px;border-left:3px dashed var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.stub strong{font-family:"DM Serif Display",serif;font-weight:400;font-size:30px;line-height:1.05}
+.bars{display:flex;gap:3px;height:52px;align-items:stretch}
+.bars i{background:#fff;flex:1}
+.bars i:nth-child(3n){flex:2}.bars i:nth-child(4n){flex:.5}
+
+.hotels{}.hotels h2{font-size:clamp(32px,5vw,46px);text-align:center}.hotels .sub{text-align:center;color:var(--muted);margin:10px auto 28px;max-width:60ch}
+.hgrid{display:grid;grid-template-columns:1fr;gap:16px}
+.hotel{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:8px;color:#1d2b25;border-radius:13px;padding:22px;min-height:44px}
+.hitem{background:var(--paper);border-radius:16px;border:3px solid transparent;overflow:hidden;align-self:start;transition:border-color .3s,box-shadow .3s}.hitem.on{border-color:var(--gold);box-shadow:0 0 0 3px var(--red) inset,0 14px 34px rgba(0,0,0,.35)}
+.hotel:focus-visible{outline:3px solid var(--gold);outline-offset:-6px}
+.hotel small{color:var(--red);font-weight:800;font-size:13px}.hotel b{font-size:22px;line-height:1.15}.hotel p{margin:0;font-size:15px;line-height:1.45}
+.hotel ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}.hotel li{font-size:13px;background:#f1e7d3;border-radius:99px;padding:3px 10px}
+.hotel .pick{margin-top:auto;padding-top:8px;font-weight:800;color:var(--red2)}.hotel[aria-checked=true] .pick{color:var(--red)}
+.hshow{margin:0 6px 6px;border-top:2px dashed #d9c9a6;padding-top:12px;overflow:hidden;color:#1d2b25}.hshow .slides{border-radius:10px}
+.hshow.in{animation:hin .6s ease-out both}@keyframes hin{from{opacity:0;max-height:0;padding-top:0}to{opacity:1;max-height:900px;padding-top:12px}}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.slides::-webkit-scrollbar{display:none}
+.slides figure{flex:0 0 100%;min-width:0;margin:0;scroll-snap-align:start}.slides img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd}
+.slides figcaption{padding:10px 14px 0;font-size:15px;font-weight:600}.slides small{display:block;font-weight:400;font-size:13px;color:#5b6660;margin-top:3px}.slides small a{color:inherit}
+.snav{display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 10px 12px}.sb{width:44px;height:44px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:26px;line-height:1;cursor:pointer}.sb:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dots{display:flex;gap:7px}.dots i{width:9px;height:9px;border-radius:50%;background:#cbbfa8}.dots i.on{background:var(--red)}
+@media(prefers-reduced-motion:reduce){.hshow.in{animation:none}}
+.plan{}
+.plan h2{font-size:clamp(32px,5vw,46px);margin-bottom:28px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.step{background:var(--red2);border-radius:14px;padding:22px}
+.step b{display:block;color:var(--gold);font-size:14px;margin-bottom:6px}
+.step h3{font-size:26px;margin-bottom:8px}
+.step p{margin:0;color:var(--pink)}
+.plan .sub{color:var(--pink);margin:-14px 0 24px}
+#count{margin:24px 0 0;font-weight:800;color:var(--gold)}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.15);cursor:pointer;min-height:44px}
+.opt input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2px solid var(--gold);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.opt input:checked{background:var(--gold)}
+.opt input:checked::after{content:"✓";color:var(--red2);font-weight:800;font-size:17px;line-height:1}
+.opt input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.opt span{color:#fff;line-height:1.35}
+.opt small{display:block;color:var(--pink);font-size:14px}
+.opt:has(input:checked) span{color:var(--gold)}
+.step h3{margin-bottom:4px}
+.opt label{display:flex;gap:12px;align-items:flex-start;flex:1;cursor:pointer}
+.del{flex:none;width:44px;height:44px;margin:-9px -10px -9px 0;border:0;background:none;color:var(--pink);font-size:24px;border-radius:8px;cursor:pointer}
+.del:hover,.del:focus-visible{color:#fff;background:rgba(255,255,255,.12)}
+.add{display:flex;gap:8px;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15)}
+.add input{flex:1;font:inherit;font-size:16px;padding:10px 12px;border-radius:9px;border:2px solid transparent;background:rgba(255,255,255,.14);color:#fff;min-height:44px}
+.add input::placeholder{color:var(--pink)}
+.add input:focus{outline:none;border-color:var(--gold)}
+.add button{font:inherit;font-weight:800;padding:0 16px;min-height:44px;border:0;border-radius:9px;background:var(--gold);color:var(--red2);cursor:pointer}
+.add button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+footer{text-align:center;padding:64px 16px 48px;position:relative}
+footer h2{font-size:clamp(34px,6vw,50px);color:var(--gold)}
+footer p{color:var(--muted);margin:12px 0 0}
+footer .note{font-size:13px;opacity:.7;margin-top:28px}
+
+@media(max-width:640px){.pass{grid-template-columns:1fr}.stub{border-left:0;border-top:3px dashed var(--paper);flex-direction:row;align-items:center}.bars{width:45%;height:44px}}
+@media(prefers-reduced-motion:reduce){.hint span{animation:none}html{scroll-behavior:auto}.c.go{animation:none}}
+/* stribede bånd med lidt dybde */
+.rib.vt,.rib.vb,.cf i,.cb i,.fv{background:linear-gradient(90deg,rgba(110,60,0,.45),transparent 22%,rgba(255,255,255,.38) 50%,transparent 78%,rgba(110,60,0,.45)),repeating-linear-gradient(90deg,#f2c14e 0 7px,#dca233 7px 10px)}
+.rib.lf,.rib.rt,.cl i,.cr i,.fh{background:linear-gradient(180deg,rgba(110,60,0,.45),transparent 22%,rgba(255,255,255,.38) 50%,transparent 78%,rgba(110,60,0,.45)),repeating-linear-gradient(180deg,#f2c14e 0 7px,#dca233 7px 10px)}
+.grp .rib.vt,.grp .rib.vb{box-shadow:inset 3px 0 0 #8a6410,inset -3px 0 0 #8a6410,0 2px 5px rgba(60,0,10,.35)}
+.grp .rib.lf,.grp .rib.rt{box-shadow:inset 0 3px 0 #8a6410,inset 0 -3px 0 #8a6410,0 2px 5px rgba(60,0,10,.35)}
+.f.top{background-image:radial-gradient(130% 90% at 25% 15%,rgba(255,255,255,.14),transparent 60%),var(--capy),var(--capy);background-size:100% 100%,150px 150px,150px 150px;background-position:0 0,0 0,75px 75px}
+</style>
+</head>
+<body>
+
+<div id="track">
+  <div id="stage">
+    <div id="snow" aria-hidden="true"></div>
+    <div class="card" id="card">
+      <small>Du skal på ferie i</small>
+      <h2>Prag</h2>
+      <p>En ferie i Tjekkiet – broer, borge og trdelník</p>
+    </div>
+
+    <div id="scene"><div id="box">
+      <div class="shadow" id="shadow"></div>
+      <div class="f floor"></div>
+      <div class="fill" id="fill"></div>
+      <div id="foam"></div>
+      <div class="walls" id="wOut"></div>
+      <div class="walls" id="boxIn"></div>
+      <div class="rim" id="boxRim"></div>
+      <div id="cat" aria-hidden="true"></div>
+      <div id="lid">
+        <div class="walls" id="lIn"></div>
+        <div class="rim lrim"></div>
+        <div class="f top" id="lidTop"></div>
+      </div>
+      <div class="walls" id="lOut">
+      </div>
+      <div id="cage">
+        <div class="grp" id="gB"><div class="rib vt" id="vt"></div><div class="cs cb" id="cb"><i id="ib"></i></div><b class="flap fv" id="kB"></b></div>
+        <div class="grp" id="gF"><div class="rib vb" id="vb"></div><div class="cs cf" id="cf"><i id="if"></i></div><b class="flap fv" id="kF"></b></div>
+        <div class="grp" id="gL"><div class="rib lf" id="rl"></div><div class="cs cl" id="cl"><i id="il"></i></div><b class="flap fh" id="kL"></b></div>
+        <div class="grp" id="gR"><div class="rib rt" id="rr"></div><div class="cs cr" id="cr"><i id="ir"></i></div><b class="flap fh" id="kR"></b></div>
+        <div id="ctop">
+    <div class="tag" id="tag">Til dig</div>
+    <div class="tail" id="tailL"><svg viewBox="0 0 30 156" preserveAspectRatio="none"><path d="M1.5 0H28.5V154L15 136L1.5 154Z"/></svg></div>
+    <div class="tail" id="tailR"><svg viewBox="0 0 30 156" preserveAspectRatio="none"><path d="M1.5 0H28.5V154L15 136L1.5 154Z"/></svg></div>
+    <svg class="bow" id="bow" viewBox="0 0 400 260" aria-hidden="true">
+      <g id="loopL"><path d="M200 110 C150 18 28 0 38 92 C46 162 150 150 200 110Z" fill="#f2c14e"/><path class="fold" d="M192 106 C150 50 70 40 66 92"/><path class="fold" d="M190 116 C150 132 96 136 70 118"/></g>
+      <g id="loopR"><path d="M200 110 C250 18 372 0 362 92 C354 162 250 150 200 110Z" fill="#f2c14e"/><path class="fold" d="M208 106 C250 50 330 40 334 92"/><path class="fold" d="M210 116 C250 132 304 136 330 118"/></g>
+      <g id="knot"><rect x="178" y="88" width="44" height="44" rx="10" fill="#e3b23c"/></g>
+    </svg>
+        </div>
+      </div>
+    </div></div>
+
+
+    <div id="sun" aria-hidden="true"></div>
+    <div id="black"></div>
+    <div id="confetti"></div>
+    <div class="hint" id="hint">Scroll ned langsomt<span>↓</span></div>
+  </div>
+</div>
+
+<section class="reveal">
+  <div class="wrap">
+    <h2>Et ophold i Prag for os to</h2>
+    <p class="lead">Gaven er et par dage væk fra den danske vinter, bare dig og mig – et ophold i Prag med gode måltider, gåture i de gamle gader og udsigt over Vltava-floden.</p>
+
+    <div class="pass">
+      <div class="main">
+        <div class="top"><span>Opholdsgavekort · Julegave 2026</span><span>Gælder for to</span></div>
+        <div class="route">
+          <div><b>Prag</b><span>Tjekkiet</span></div>
+        </div>
+        <div class="facts">
+          <div><span>Gæster</span><strong>Dig og mig</strong></div>
+          <div><span>Hvornår</span><strong>Valgfrit tidspunkt</strong></div>
+          <div><span>Varighed</span><strong>4 dage · 3 nætter</strong></div>
+          <div><span>Inkluderet</span><strong id="stay">Overnatning</strong></div>
+        </div>
+      </div>
+      <div class="stub">
+        <strong>God<br>tur!</strong>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hotels">
+  <div class="wrap">
+    <h2>Vælg hvor vi skal bo</h2>
+    <p class="sub">Tre hoteller i tre forskellige dele af byen – tryk på det, du har mest lyst til.</p>
+    <div class="hgrid" id="hotels" role="radiogroup" aria-label="Hotel"></div>
+    <p class="sub" id="hpick"></p>
+  </div>
+</section>
+
+<section class="plan">
+  <div class="wrap">
+    <h2>Planlæg dagene</h2>
+    <p class="sub">Sæt flueben ved det, du har lyst til – dine valg bliver gemt.</p>
+    <div class="steps" id="steps"></div>
+    <p class="sub" id="count"></p>
+  </div>
+</section>
+
+<footer>
+  <h2>Glædelig jul smukke</h2>
+  <p>Jeg elsker dig ❤️</p>
+</footer>
+
+<script>
+{
+  const days=[
+    ['Dag 1','Ankomst',[['Gåtur i Gamlebyen','Torvet og det astronomiske ur'],['Karlsbroen ved solnedgang','Udsigt op til borgen'],['Middag på en kro','Tjekkisk mad og øl']]],
+    ['Dag 2','Byen',[['Prags borg','Katedralen og Det Gyldne Stræde'],['Malá Strana','Smalle gader og caféer'],['Petřín-højen','Kabelbane og udsigtstårn']]],
+    ['Dag 3','Ved floden',[['Sejltur på Vltava','Byen set fra floden'],['Kampa-øen','Park og kunst ved vandet'],['Trdelník','Sødt bagværk fra gadeboderne']]],
+    ['Dag 4','Udflugt',[['Vyšehrad','Den gamle borg over floden'],['Spa og afslapning','En rolig dag på hotellet'],['Ølsmagning','Tjekkiske bryggerier']]]
+  ];
+  // fotos med fri licens fra Wikimedia Commons (formindsket); fotograf og licens vises under hvert billede
+  const LIC={'CC0':'https://creativecommons.org/publicdomain/zero/1.0/','FAL':'https://artlibre.org/licence/lal/en/','CC BY 2.0':'https://creativecommons.org/licenses/by/2.0/','CC BY 2.5':'https://creativecommons.org/licenses/by/2.5/','CC BY-SA 2.0':'https://creativecommons.org/licenses/by-sa/2.0/','CC BY-SA 3.0':'https://creativecommons.org/licenses/by-sa/3.0/','CC BY-SA 4.0':'https://creativecommons.org/licenses/by-sa/4.0/','CC BY 3.0':'https://creativecommons.org/licenses/by/3.0/','CC BY 4.0':'https://creativecommons.org/licenses/by/4.0/'};
+  const PH={
+   'golden-well':[['gw-terrasse.jpg','Tagterrassen med udsigt over hele Prag'],['gw-vaerelse.jpg','Et af værelserne med bjælkeloft'],['gw-have.jpg','Ledebour-haven lige ved hotellet']],
+   'art-deco-imperial':[['ad-facade.jpg','Hotellet oplyst en aften på Na Poříčí'],['ad-cafe2.jpg','Hjørnet i caféen om aftenen'],['ad-vaerelse.jpg','Et af de art deco-inspirerede værelser']],
+   'ventana':[['ve-facade.jpg','Ventana Hotel på hjørnet ved Gamlebytorvet'],['ve-vaerelse.jpg','Et af de lyse værelser med lysekrone'],['ve-balkon.jpg','Udsigten fra balkonen ned ad Celetná']]};
+  // hotelvalg: hun vælger selv, valget gemmes i browseren
+  {const H=[
+    {id:'golden-well',area:'Malá Strana',name:'Golden Well',txt:'Lille, romantisk hotel lige under borgen med udsigt ud over hele byen.',tags:['Udsigt','Roligt kvarter','Tæt på Karlsbroen']},
+    {id:'art-deco-imperial',area:'Nové Město',name:'Art Deco Imperial',txt:'Art deco-hotel fra 1914 med den smukke Café Imperial og eget spa.',tags:['Spa','Kendt café','15 min. til Gamlebyen']},
+    {id:'ventana',area:'Gamlebyen',name:'Ventana Hotel',txt:'Femstjernet boutiquehotel lige ved Gamlebytorvet og det astronomiske ur.',tags:['Midt i centrum','Ved torvet','Gå overalt']}];
+   const $=id=>document.getElementById(id),box=$('hotels'),out=$('hpick'),stay=$('stay'),HK='julegave-hotel';
+   let cur='';try{cur=localStorage.getItem(HK)||''}catch(e){}
+   const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+   const wire=hs=>{const sl=hs.querySelector('.slides'),dots=[...hs.querySelectorAll('.dots i')];
+     sl.addEventListener('scroll',()=>{const i=Math.round(sl.scrollLeft/sl.clientWidth);dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
+     hs.addEventListener('click',e=>{const b=e.target.closest('.sb');if(!b)return;e.stopPropagation();const n=dots.length,i=Math.round(sl.scrollLeft/sl.clientWidth);sl.scrollTo({left:((i+ +b.dataset.d+n)%n)*sl.clientWidth,behavior:'smooth'})});
+     sl.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();hs.querySelector(`.sb[data-d="${e.key==='ArrowRight'?1:-1}"]`).click()}})};
+   const slides=(p,lab)=>{return `<div class="hshow"><div class="slides" tabindex="0" aria-label="${esc(lab)}">${p.map(([f,c,a,l,u],i)=>`<figure><img src="img/${f}" alt="${esc(c)}" decoding="async" loading="${i?'lazy':'eager'}"><figcaption>${esc(c)}${a?`<small>Foto: ${esc(a)} · <a href="${LIC[l]}" target="_blank" rel="noopener">${esc(l)}</a> · <a href="https://commons.wikimedia.org/wiki/${u}" target="_blank" rel="noopener">Wikimedia Commons</a></small>`:''}</figcaption></figure>`).join('')}</div><div class="snav"><button type="button" class="sb" data-d="-1" aria-label="Forrige billede">‹</button><span class="dots">${p.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</span><button type="button" class="sb" data-d="1" aria-label="Næste billede">›</button></div></div>`};
+   const show=pop=>{box.innerHTML=H.map(h=>`<div class="hitem${h.id===cur?' on':''}"><button class="hotel" role="radio" aria-checked="${h.id===cur}" data-id="${h.id}"><small>${esc(h.area)}</small><b>${esc(h.name)}</b><p>${esc(h.txt)}</p><ul>${h.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><span class="pick">${h.id===cur?'✓ Valgt':'Vælg dette'}</span></button>${h.id===cur?slides(PH[h.id],'Billeder af '+h.name):''}</div>`).join('');
+     const h=H.find(x=>x.id===cur);out.textContent=h?`Du har valgt ${h.name} i ${h.area}.`:'Du har ikke valgt endnu.';stay.textContent=h?`Overnatning på ${h.name}`:'Overnatning';
+     const hs=box.querySelector('.hshow');if(!hs)return;if(pop)hs.classList.add('in');wire(hs)};
+   box.addEventListener('click',e=>{if(e.target.closest('.hshow'))return;const b=e.target.closest('.hotel');if(!b)return;const was=cur;cur=b.dataset.id;try{localStorage.setItem(HK,cur)}catch(e){}show(cur!==was);box.querySelector(`[data-id="${cur}"]`).focus({preventScroll:true})});
+   // seværdigheder på Prag-kortet
+   const SIGHTS=[['prag-skyline.jpg','Udsigt over Prag og Moldau','MurderousPass','CC0','File:Prague_skyline_view.jpg'],['prag-karlsbro.jpg','Karlsbroen','A.Savin','FAL','File:Prague_07-2016_view_from_Lesser_Town_Tower_of_Charles_Bridge_img3.jpg'],['prag-torvet.jpg','Gamlebytorvet og Týn-kirken','A.Savin','FAL','File:Prague_07-2016_View_from_Old_Town_Hall_Tower_img3.jpg'],['prag-uret.jpg','Det astronomiske ur','Steve Collis','CC BY 2.0','File:Astronomical_Clock_(8341899828).jpg'],['prag-vitus.jpg','Sankt Vitus-katedralen på borgen','MathKnight og Zachi Evenor','CC BY 2.5','File:PragueCathedral03.jpg'],['prag-guldgade.jpg','Den Gyldne Gade','Maros Mraz','CC BY-SA 3.0','File:Prague_-_Zlata_ulicka.jpg'],['prag-dans.jpg','Det Dansende Hus','Danny Alexander Lettkemann','CC BY-SA 4.0','File:Tanzendes_Haus_2023.jpg']];
+   {const cd=$('card');cd.insertAdjacentHTML('beforeend',slides(SIGHTS,'Prags seværdigheder'));wire(cd.querySelector('.hshow'))}
+   show(false)}
+  const KEY='julegave-valg';
+  let saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+  const steps=document.getElementById('steps'),count=document.getElementById('count');
+  const OWN='julegave-egne';
+  let own={};
+  try{own=JSON.parse(localStorage.getItem(OWN))||{}}catch(e){}
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved));localStorage.setItem(OWN,JSON.stringify(own))}catch(err){}};
+  const item=(id,title,note,mine)=>`<div class="opt"><label><input type="checkbox" id="${id}"${saved[id]?' checked':''}><span>${title}${note?`<small>${note}</small>`:''}</span></label>${mine?`<button class="del" data-del="${id}" aria-label="Fjern ${title}">×</button>`:''}</div>`;
+  const tally=()=>{const all=steps.querySelectorAll('input[type=checkbox]').length,n=steps.querySelectorAll('input:checked').length;count.textContent=n?`${n} af ${all} valgt`:'Intet valgt endnu'};
+  function render(){
+    steps.innerHTML=days.map((d,i)=>`<div class="step"><b>${d[0]}</b><h3>${d[1]}</h3>${d[2].map((o,j)=>item(`v${i}-${j}`,o[0],o[1],false)).join('')}${(own[i]||[]).map(o=>item(o.id,esc(o.t),'',true)).join('')}<form class="add" data-day="${i}"><input type="text" id="ny${i}" placeholder="Tilføj dit eget…" aria-label="Tilføj aktivitet til ${d[0]}" maxlength="80"><button type="submit">Tilføj</button></form></div>`).join('');
+    tally();
+  }
+  steps.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;saved[e.target.id]=e.target.checked;store();tally()});
+  steps.addEventListener('submit',e=>{
+    e.preventDefault();
+    const i=e.target.dataset.day,inp=e.target.querySelector('input'),t=inp.value.trim();
+    if(!t)return;
+    const id=`e${Date.now().toString(36)}${Math.random().toString(36).slice(2,7)}`;
+    (own[i]=own[i]||[]).push({id,t});
+    saved[id]=true;store();render();
+    document.getElementById(`ny${i}`).focus();
+  });
+  steps.addEventListener('click',e=>{
+    const id=e.target.dataset&&e.target.dataset.del;if(!id)return;
+    for(const k in own)own[k]=own[k].filter(o=>o.id!==id);
+    delete saved[id];store();render();
+  });
+  render();
+  document.getElementById('bars').innerHTML='<i></i>'.repeat(14);
+
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // konfetti
+  const conf=document.getElementById('confetti');
+  const cols=['#f2c14e','#fffaf0'];
+  conf.innerHTML=Array.from({length:40},(_,i)=>{
+    const a=Math.random()*Math.PI*2,d=160+Math.random()*320;
+    return `<i class="c" style="background:${cols[i%2]};--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d-120).toFixed(0)}px;--r:${(Math.random()*720).toFixed(0)}deg;animation-delay:${(Math.random()*.25).toFixed(2)}s"></i>`;
+  }).join('');
+  let burst=false;
+
+  const track=document.getElementById('track');
+  const el=id=>document.getElementById(id);
+  const [stage,box,lid,vt,vb,tag,bow,card,hint,rl,rr,loopL,loopR,tailL,tailR,knot,cage,cl,cr,cf,cb,gL,gR,gF,gB]=['stage','box','lid','vt','vb','tag','bow','card','hint','rl','rr','loopL','loopR','tailL','tailR','knot','cage','cl','cr','cf','cb','gL','gR','gF','gB'].map(el);
+  const [kL,kR,kF,kB,il,ir,iF,ib]=['kL','kR','kF','kB','il','ir','if','ib'].map(el);
+  const boxIn=el('boxIn'), boxRim=el('boxRim'); const shadow=el('shadow');
+  // runde vægge: lige stykker + buede hjørner af smalle flader, skygget efter lyset
+  const [wOut,lOut,lIn]=['wOut','lOut','lIn'].map(el);
+  function ring(cont,w,h,depth,r,ins,pat,dark){
+    const x0=ins,y0=ins,x1=w-ins,y1=h-ins,N=4,pts=[];r=Math.max(2,r);
+    const arc=(cx,cy,a0,a1)=>{for(let i=0;i<=N;i++){const a=(a0+(a1-a0)*i/N)*Math.PI/180;pts.push([cx+r*Math.cos(a),cy+r*Math.sin(a)])}};
+    arc(x1-r,y0+r,-90,0);arc(x1-r,y1-r,0,90);arc(x0+r,y1-r,90,180);arc(x0+r,y0+r,180,270);
+    let html='';
+    for(let i=0;i<pts.length;i++){
+      const P=pts[i],Q=pts[(i+1)%pts.length],dx=Q[0]-P[0],dy=Q[1]-P[1],len=Math.hypot(dx,dy);
+      if(len<.05)continue;
+      const ang=Math.atan2(dy,dx)*180/Math.PI,mx=(P[0]+Q[0])/2,my=(P[1]+Q[1])/2,wl=len+1;
+      const li=Math.cos((ang-90)*Math.PI/180-2.36), Lg=dark?84+li*6:33+li*9;
+      html+=`<div class="wp${pat?' pat':''}" style="width:${wl.toFixed(1)}px;height:${depth}px;background-color:${dark?`hsl(36,45%,${Lg.toFixed(1)}%)`:`hsl(350,82%,${Lg.toFixed(1)}%)`};transform:translate3d(${(mx-wl/2).toFixed(1)}px,${my.toFixed(1)}px,0) rotateZ(${ang.toFixed(2)}deg) rotateX(-90deg)"></div>`;
+    }
+    cont.innerHTML=html;
+  }
+  // katten: stiger op af kassen og snurrer rundt om sig selv
+  const cat=el('cat');let catD=0,catH=0,catZ=0,catOn=false,last=-1,lastT='',catA=12,zo='';const scene=el('scene');
+  // GIF-katten: 22 skarpe billeder i et 6x4-ark, ca. 67 ms pr. billede
+  (function spin(t){
+    if(catOn){const f=reduce?0:Math.floor(t/66.7)%22,tr=`translateZ(${catZ.toFixed(1)}px) rotateZ(${catA.toFixed(1)}deg) rotateX(-90deg)`;if(tr!==lastT){lastT=tr;cat.style.transform=tr}
+      if(f!==last){last=f;cat.style.backgroundPosition=`${(f%6)*20}% ${Math.floor(f/6)*100/3}%`}}
+    requestAnimationFrame(spin);
+  })(0);
+  const sun=el('sun'),blk=el('black'),snow=el('snow');
+  // sne: små tegnede snefnug som CSS-animationer, så telefonen selv flytter dem jævnt
+  {const n=Math.min(46,Math.round(innerWidth*innerHeight/8500));let h="";for(let i=0;i<n;i++){const s=8+Math.random()*14,d=7+(22-s)*.45+Math.random()*3;h+=`<i style="--x:${(Math.random()*100).toFixed(1)}%;--s:${s.toFixed(0)}px;--d:${d.toFixed(1)}s;--w:${(-Math.random()*d).toFixed(1)}s;--v:${(2+Math.random()*2).toFixed(1)}s;--r:${Math.random()<.5?-180:180}deg"><b></b></i>`}snow.innerHTML=h}
+  let built='',lidR=0;const lidTop=el('lidTop'),fillEl=el('fill'),foamEl=el('foam');
+  function build(W,H){
+    const key=W+'x'+H; if(key===built)return; built=key;
+    const D=Math.round(W*.55),T=Math.max(4,Math.round(W*.014)),ov=T+1.5,R=Math.round(W*.15),h=Math.round(D*.24);
+    const s=stage.style;s.setProperty('--D',D+'px');s.setProperty('--T',T+'px');s.setProperty('--ov',ov+'px');s.setProperty('--R',R+'px');s.setProperty('--Rl',(R+ov)+'px');s.setProperty('--cw',Math.round(W*1.35)+'px');catD=D;lidR=R+ov;catH=Math.round(W*1.35);
+    ring(wOut,W,H,D,R,0,true,false);ring(boxIn,W,H,D,R-T,T,false,true);
+    ring(lOut,W+2*ov,H+2*ov,h,R+ov,0,true,false);lIn.style.display="none";
+    // strimlet papirfyld: lag af krøllede strimler med luft imellem, så man ser dybde;
+    // de øverste lag ligger mest langs kanten, så der er en fordybning i midten
+    {const fm=el('foam');fm.innerHTML='';let sd=11;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
+     const cols=['#1565d8','#1e7be6','#2f8ff0','#0f56c2','#3a9cf5'],L=5,zb=-D*.42,top=W*.03,iw=W-2*T,ih=H-2*T,k=Math.min(1.5,devicePixelRatio||1);
+     for(let i=0;i<L;i++){const u=i/(L-1),c=document.createElement('canvas');c.className='st';c.width=iw*k;c.height=ih*k;
+       const g=c.getContext('2d');g.scale(k,k);g.lineCap='round';
+       if(i===0){g.fillStyle='#0a2a66';g.fillRect(0,0,iw,ih)}
+       const n=Math.round(iw*ih/(i===0?700:1100)),sh=.5+u*.5;
+       for(let j=0;j<n;j++){const x=rnd()*iw,y=rnd()*ih,edge=1-Math.min(x,iw-x,y,ih-y)/(W*.32);
+         if(i>0&&rnd()>(1-u)*.55+Math.max(0,edge)*1.1)continue;
+         const a=rnd()*Math.PI,len=W*(.2+rnd()*.3),dx=Math.cos(a)*len/2,dy=Math.sin(a)*len/2,bx=(rnd()-.5)*len*.7,by=(rnd()-.5)*len*.7;
+         const w=W*(.022+rnd()*.012);g.lineCap="butt";
+         g.beginPath();g.moveTo(x-dx,y-dy);g.bezierCurveTo(x-dx/3+bx,y-dy/3+by,x+dx/3-bx,y+dy/3-by,x+dx,y+dy);
+         g.save();g.translate(1.5,2.5);g.strokeStyle='rgba(0,15,45,.45)';g.lineWidth=w;g.stroke();g.restore();
+         g.globalAlpha=sh;g.fillStyle='#000';g.strokeStyle=cols[(rnd()*cols.length)|0];g.lineWidth=w;g.stroke();
+         g.globalAlpha=1}
+       c.style.cssText=`left:${T}px;top:${T}px;width:${iw}px;height:${ih}px;border-radius:${Math.max(6,R-T)}px;transform:translateZ(${(zb+u*(top-zb)).toFixed(1)}px)`;
+       fm.appendChild(c)}}
+  }
+  const seg=(p,a,b)=>Math.min(1,Math.max(0,(p-a)/(b-a)));
+  const ease=t=>1-(1-t)**3;
+  const io=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+  const L=(a,b,t)=>a+(b-a)*t;
+  // et stykke bånd langs en kurve, med V-snit i enden
+  function strip(sx,sy,cx,cy,ex,ey,w){
+    const A=[],B=[],N=20,f=v=>v.toFixed(1);
+    for(let i=0;i<=N;i++){
+      const t=i/N,m=1-t;
+      const x=m*m*sx+2*m*t*cx+t*t*ex,y=m*m*sy+2*m*t*cy+t*t*ey;
+      const dx=2*m*(cx-sx)+2*t*(ex-cx),dy=2*m*(cy-sy)+2*t*(ey-cy),l=Math.hypot(dx,dy)||1;
+      A.push([x-dy/l*w/2,y+dx/l*w/2]);B.push([x+dy/l*w/2,y-dx/l*w/2]);
+    }
+    const tx=ex-cx,ty=ey-cy,tl=Math.hypot(tx,ty)||1;
+    const n=[ex-tx/tl*w*.6,ey-ty/tl*w*.6];
+    return 'M'+A.map(q=>f(q[0])+' '+f(q[1])).join('L')+'L'+f(n[0])+' '+f(n[1])+'L'+B.reverse().map(q=>f(q[0])+' '+f(q[1])).join('L')+'Z';
+  }
+
+  let lastP=-1;
+  function draw(){
+    const r=track.getBoundingClientRect();
+    const total=track.offsetHeight-innerHeight;
+    const P=total>0?Math.min(1,Math.max(0,-r.top/total)):0;
+    const p=Math.min(1,P/.55);
+    // før og efter gaven står alt stille: spring det tunge arbejde over
+    if(P===lastP&&(P===0||P===1))return;lastP=P;
+
+    hint.style.opacity=1-seg(p,0,.05);
+
+    // der trækkes i begge snore: enderne strammes ud til siderne,
+    // løkkerne trækkes ind gennem knuden, og knuden løsner sig
+    const u=seg(p,.03,.36);
+    const k=io(seg(u,0,.9)), a=io(seg(u,.1,.75)), c=seg(u,.65,.92);
+    // snorene trækkes op fra låget i 3D
+    const sp=33.5+k*18, lift=k*72, len=1+k*1.1;
+    tailL.style.transform=`rotateZ(${sp}deg) rotateX(${lift}deg) scaleY(${len})`;
+    tailR.style.transform=`rotateZ(${-sp}deg) rotateX(${lift}deg) scaleY(${len})`;
+    tailL.style.opacity=tailR.style.opacity=1-seg(p,.34,.38);
+    loopL.style.transform=`scale(${1-a})`;
+    loopR.style.transform=`scale(${1-a})`;
+    knot.style.transform=`translateY(${k*8}px) scale(${1-c*.9})`;
+    knot.style.opacity=1-c;
+    bow.style.opacity=1-seg(p,.34,.38);
+    const g=seg(p,.3,.46);
+    tag.style.transform=`translateY(${g*g*90}vh) rotate(${14+g*50}deg)`;
+    tag.style.opacity=1-seg(p,.4,.46);
+
+    // kassen vipper ned og drejer lidt, mens sløjfen åbnes
+    const W=stage.clientWidth,H=stage.clientHeight;
+    build(W,H);
+    const t=io(seg(p,.03,.36));
+    const bh=H, th=t*50, ph=-t*12;
+    box.style.height=bh+"px";box.style.top=(H-bh)/2+"px";
+    shadow.style.opacity=t;
+    // forsiden fylder hele skærmen: hjørnerne rundes først, når kassen vipper
+    lidTop.style.borderRadius=(lidR*Math.min(1,t*4)).toFixed(1)+"px";
+    box.style.transform=`translateY(${-t*12}vh) scale(${L(1,.5,t)}) rotateX(${th}deg) rotateZ(${ph}deg)`;
+
+    // to snore = to ender ad gangen. Først glider venstre og højre ende af.
+    // Så trækkes det resterende bånd i én retning: bagfra, hen over låget,
+    // ud over forkanten og ind under kassen
+    const f=seg(p,.38,.66), fh=seg(p,.38,.52), fv=seg(p,.5,.66);
+    const hA=io(seg(fh,0,.55)), hB=seg(fh,.5,1)**1.6;
+    rl.style.width=rr.style.width=`calc(50% * ${1-hA})`;
+    const ch=fh>0?58+Math.sin(fh*12)*14:0;
+    kL.style.left=`calc(50% * ${1-hA} - var(--rw) * 1.4)`;kL.style.transform=`translateZ(6.5px) rotateY(${ch}deg)`;
+    kR.style.left=`calc(100% - 50% * ${1-hA})`;kR.style.transform=`translateZ(6.5px) rotateY(${-ch}deg)`;
+    kL.style.visibility=kR.style.visibility=(fh>0&&hA<.97)?'':'hidden';
+    il.style.width=ir.style.width=`${(1-hB)*100}%`;
+
+    const Dp=Math.round(W*.55)+2, Hc=cage.clientHeight, cyP=Hc*.42, tot=2*Dp+Hc;
+    const st=io(fv)*tot;                         // hvor langt halen er trukket
+    ib.style.height=`${Math.max(0,1-st/Dp)*100}%`;           // bagsiden
+    const y0=Math.min(Hc,Math.max(0,st-Dp));                  // halens plads på låget
+    vt.style.top=y0+'px';vt.style.height=Math.max(0,cyP-y0)+'px';
+    vb.style.height=Math.max(0,Math.min(Hc-cyP,Hc-y0))+'px';
+    iF.style.height=`${Math.max(0,Math.min(1,1-(st-Dp-Hc)/Dp))*100}%`; // forsiden
+    const onTop=st>Dp&&st<Dp+Hc;
+    kB.style.top=`calc(${y0}px - var(--rw) * 1.4)`;
+    kB.style.transform=`translateZ(7px) rotateX(${-(52+Math.sin(fv*14)*14)}deg)`;
+    kB.style.visibility=onTop?'':'hidden';
+    kF.style.visibility='hidden';
+    cl.style.transform='translateX(-4px) rotateY(-90deg)';
+    cr.style.transform='translateX(4px) rotateY(90deg)';
+    cf.style.transform='translateY(4px) rotateX(-90deg)';
+    cb.style.transform='translateY(-4px) rotateX(90deg)';
+    cage.style.visibility=f<1?'':'hidden';
+
+    // låget løftes af og glider bagud
+    const l=io(seg(p,.67,.82));
+    const dz=l*H*.95;
+    lid.style.transform=lOut.style.transform=`translateZ(${dz}px)`;
+    // kassens kant og inderside vises først, når låget er løftet fri
+    const clear=dz>W*.55*.24+6?"":"hidden";
+    boxIn.style.visibility=boxRim.style.visibility=fillEl.style.visibility=foamEl.style.visibility=clear;
+    const lo=1-seg(p,.76,.84);lid.style.opacity=lOut.style.opacity=lo<1?lo:"";
+    // katten kommer op af kassen
+    const kc=ease(seg(p,.7,.86));
+    catOn=kc>0;cat.style.visibility=catOn?"visible":"hidden";
+    catZ=L(-catD-catH,catD*.15,kc);
+    // katten snurrer, når man scroller
+    catA=12+seg(P,.42,.86)*360*7;
+    // zoom ind i katten
+    const z=io(seg(P,.7,.9));
+    if(z>0&&!zo){const cr=cat.getBoundingClientRect(),sr=scene.getBoundingClientRect();zo=`${cr.left+cr.width/2-sr.left}px ${cr.top+cr.height*.35-sr.top}px`;scene.style.transformOrigin=zo}
+    if(z===0)zo="";
+    scene.style.transform=z>0?`scale(${(1+z*z*9).toFixed(3)})`:"";
+    scene.style.opacity=1-seg(P,.84,.86);
+    // fade til sort, og zoom ud til en solsikke
+    // sneen kommer tilbage, når Prag-kortet dukker op
+    const so=Math.max(seg(p,.04,.2)*(1-seg(P,.72,.82)),seg(P,.93,.975));snow.style.opacity=so.toFixed(3);snow.classList.toggle("off",so===0);
+    blk.style.opacity=(seg(P,.74,.85)-seg(P,.87,.94)).toFixed(3);
+    const sz=io(seg(P,.86,.92));sun.style.opacity=P>.86?(1-seg(P,.93,.975)).toFixed(3):0;sun.style.transform=`scale(${(1+(1-sz)*2.5).toFixed(3)})`;
+    // kortet stiger op af kassen
+    const c2=ease(seg(P,.955,.995));
+    card.style.opacity=c2;card.style.pointerEvents=c2>.5?"auto":"none";
+    card.style.transform=`translateY(${(1-c2)*20-10}vh) scale(${.55+.45*c2})`;
+
+    if(P>.95&&!burst&&!reduce){burst=true;conf.querySelectorAll('.c').forEach(x=>x.classList.add('go'))}
+    if(P<.5&&burst){burst=false;conf.querySelectorAll('.c').forEach(x=>x.classList.remove('go'))}
+  }
+  let raf=0;
+  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})},{passive:true});
+  addEventListener('resize',()=>{lastP=-1;draw()});
+  draw();
+}
+</script>
+</body>
+</html>
